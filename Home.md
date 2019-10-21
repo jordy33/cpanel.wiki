@@ -41,3 +41,57 @@ Custom TCP2096 with source anywhere
 Custom TCP 3306 with source anywhere
 Custom TCP 2525 with source anywhere
 ```
+
+### Setup Route 53
+Create a new DNS Hosted zone for you domain name and update the nameservers of Amazon on your domain name.
+
+In your DNS manger create a new A record with the name cpanel which points to the Public IP Address of the instance.
+
+You can check your DNS records here by entering cpanel.yourdomain.com
+
+Once everything is in place you can go ahead and install cPanel.
+
+Install cPanel
+Access your EC2 Instance with the PEM file you just downloaded.
+
+Once you are connected to you instance enter the following commands one by one.
+```
+sudo -s
+yum update
+yum install perl
+yum install wget
+```
+
+Then set the hostname with your domain name. Replace yourdomainname.com with your domain name.
+
+hostname cpanel.yourdomainname.com
+Download latest cPanel and install it by running the following command.
+```
+cd /home && curl -o latest -L https://securedownloads.cpanel.net/latest && sh latest
+```
+
+It will take around 30 – 40 min to complete the install. Don’t close the terminal until the setup is completed.
+
+Once the setup is completed, you can set the root password by executing the following command.
+
+passwd
+Save your password safely, you will need that to login to your WHM
+
+### Set up Hostname in AWS
+AWS Instance won’t preserve the hostname (cpanel.yourdomainname.com) you set and changes it to default hostname automatically, so this may result in a locked cPanel & WHM license. To preserve the hostname follow the below simple steps .
+```
+cd /etc/dhcp/dhclient-exit-hooks.d/
+sudo nano set-hostname.sh
+```
+Paste the following contents and hit Ctrl+X followed by Y to save the file. Remember to replace yourdomainname.com with your domain name
+```
+#!/bin/sh
+hostname cpanel.yourdomainname.com
+/scripts/fixetchosts
+```
+
+### Set correct permissions to the file you created
+```
+chmod 744 set-hostname.sh
+```
+That’s all now your cPanel is installed and ready to finish the WHM setup
