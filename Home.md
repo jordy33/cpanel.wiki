@@ -26,68 +26,18 @@ Configure Security Group by adding rules for these custom ports.
 ```
 
 ```
-Custom TCP Rule
-TCP
-2078
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2086
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2083
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2525
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2085
-0.0.0.0/0
-DNS (UDP)
-UDP
-53
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2096
-0.0.0.0/0
-Custom TCP Rule
-TCP
-0
-0.0.0.0/0
-HTTPS
-TCP
-443
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2077
-0.0.0.0/0
-SSH
-TCP
-22
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2082
-0.0.0.0/0
-DNS (TCP)
-TCP
-53
-0.0.0.0/0
-MYSQL/Aurora
-TCP
-3306
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2084
-0.0.0.0/0
-Custom TCP Rule
-TCP
-2087
-0.0.0.0/0
+SSH with source anywhere (You can also restrict it)
+HTTP with source anywhere
+HTTPS with source anywhere
+DNS (UDP) with source anywhere
+DNS (TCP) with source anywhere
+Custom TCP 2077 with source anywhere
+Custom TCP 2078 with source anywhere
+Custom TCP 2082 with source anywhere
+Custom TCP 2083 with source anywhere
+Custom TCP 2086 with source anywhere
+Custom TCP 2087 with source anywhere
+Custom TCP2096 with source anywhere
+Custom TCP 3306 with source anywhere
+Custom TCP 2525 with source anywhere
 ```
