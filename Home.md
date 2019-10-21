@@ -95,3 +95,22 @@ hostname cpanel.yourdomainname.com
 chmod 744 set-hostname.sh
 ```
 That’s all now your cPanel is installed and ready to finish the WHM setup
+
+### Setup WHM
+Open your browser and navigate to https://cpanel.yourdomainname.com:2087 . At this point, some browsers show a warning message about HTTPS and don’t allow you to visit the WHM page. In this case, you can use your IP Address instead of the domain name (https://PUBLIC_IP_ADDRESS:2087). It will take some time for the SSL certificate to get issued by cPanel.
+
+### Login
+
+Enter username as root
+
+Enter the password you created by running the command passwd
+
+Now you will be logged into your WHM.
+
+Click Agree to All.
+
+Provide your email address.
+
+Click Finish
+
+Now you will be taken to the WHM home page.
