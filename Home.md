@@ -22,9 +22,9 @@ Cpanel and WHM can also be installed on other cloud platforms. You can choose an
 Launch a new EC2 Instance with CentOS 7 Amazon Machine Image.
 Choose atleast t2 micro instance type.
 Add 40 GB of Storage to your root volume.
-Configure Security Group by adding rules for these custom ports.
 ```
 
+### Configure Security Group by adding rules for these custom ports.
 ```
 SSH with source anywhere (You can also restrict it)
 HTTP with source anywhere
