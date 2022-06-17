@@ -1,3 +1,65 @@
+### Last installation in Centos 7
+#change to root
+```
+sudo su
+```
+#Change root password
+```
+passwd
+```
+Change login parameters
+```
+sudo vim /etc/ssh/sshd_config
+```
+PasswordAuthentication yes
+PermitRootLogin yes
+```
+reboot
+```
+Updating
+```
+yum update -y
+```
+Set Host name
+```
+hostnamectl set-hostname cpanel.madd.com.mx
+```
+Update selinux:
+```
+vim /etc/selinux/config
+```
+#update this lines remove previous
+SELINUX=disabled
+SELINUXTYPE=targeted
+```
+sestatus
+```
+#SELinux status:    disabled
+
+# Disable the Network Manager service
+```
+systemctl stop NetworkManager
+systemctl disable NetworkManager
+```
+Change to the /etc/sysconfig/network-scripts directory.
+
+Open the ifcfg-eth0 and ifcfg-lo files with your preferred text editor and, if they exist, set the following keys’ values:
+
+# NM_CONTROLLED=no
+# ONBOOT=yes
+```
+systemctl stop NetworkManager
+systemctl disable NetworkManager
+```
+
+
+Install cpanel:
+```
+curl -o latest -L http://httpupdate.cpanel.net/latest && sh latest
+```
+
+Old installation:
+
 ### Install cpanel Centos 7
 
 Install cPanel & WHM on AWS EC2 Instance with CentOS 7 and set up Email and Security using Web Host Manager (WHM). This latest version simplifies the WHM setup in just two clicks compared to the installation of old cPanel version.
